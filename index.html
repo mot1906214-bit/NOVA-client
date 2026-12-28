@@ -4,17 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA — Minecraft Launcher</title>
-<meta name="description" content="NOVA — современный лаунчер Minecraft с удобным интерфейсом, установкой Fabric и диагностикой.">
+<meta name="theme-color" content="#090711">
+<title>NOVA — Beyond Minecraft</title>
+<meta name="description" content="NOVA — собственная экосистема для Minecraft Java Edition.">
 
 <style>
 :root {
-    --bg: #090711;
-    --panel: #151122;
-    --purple: #9857ff;
-    --light: #c5a4ff;
-    --text: #f6f1ff;
-    --muted: #aaa0bd;
+    --bg: #080710;
+    --panel: #151124;
+    --purple: #9655ff;
+    --light: #c9aaff;
+    --text: #f7f2ff;
+    --muted: #a69bb9;
+    --border: rgba(255,255,255,.09);
 }
 
 * {
@@ -27,281 +29,336 @@
 body {
     background: var(--bg);
     color: var(--text);
-    font-family: Arial, sans-serif;
+    font-family: Inter, Arial, sans-serif;
     overflow-x: hidden;
 }
 
-body::before {
-    content: "";
+a { text-decoration: none; }
+
+.background-glow {
     position: fixed;
-    width: 650px;
-    height: 650px;
-    background: #792cff;
-    filter: blur(180px);
-    opacity: .16;
-    top: -300px;
-    left: 25%;
+    inset: 0;
+    pointer-events: none;
     z-index: -1;
+    overflow: hidden;
+}
+
+.glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #782aff;
+    filter: blur(180px);
+    opacity: .17;
+    border-radius: 50%;
+    animation: float 10s infinite alternate ease-in-out;
+}
+
+.glow.one { top: -250px; left: 20%; }
+.glow.two { bottom: -300px; right: -100px; opacity: .12; }
+
+@keyframes float {
+    from { transform: translate(0,0); }
+    to { transform: translate(100px,80px); }
 }
 
 header {
     position: fixed;
     top: 0;
     width: 100%;
-    z-index: 10;
     padding: 20px 8%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background: rgba(9,7,17,.8);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid #ffffff12;
+    justify-content: space-between;
+    z-index: 100;
+    background: rgba(8,7,16,.78);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: 4px;
     color: white;
+    font-size: 26px;
+    font-weight: 950;
+    letter-spacing: 5px;
 }
 
-.logo span {
-    color: var(--purple);
-}
+.logo span { color: var(--purple); }
 
 nav {
     display: flex;
-    gap: 28px;
+    gap: 30px;
 }
 
 nav a {
     color: var(--muted);
-    text-decoration: none;
     font-size: 14px;
+    transition: .25s;
+}
+
+nav a:hover { color: white; }
+
+.header-button {
+    color: white;
+    padding: 11px 20px;
+    background: #9655ff22;
+    border: 1px solid #9655ff66;
+    border-radius: 10px;
+    font-size: 13px;
     transition: .3s;
 }
 
-nav a:hover {
-    color: white;
+.header-button:hover {
+    background: var(--purple);
 }
 
 .hero {
     min-height: 100vh;
+    padding: 150px 20px 100px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 140px 20px 80px;
 }
 
-.tag {
+.status {
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: 1px solid #9655ff55;
+    background: #9655ff12;
     color: var(--light);
-    border: 1px solid #9857ff55;
-    background: #9857ff15;
-    border-radius: 30px;
-    padding: 10px 20px;
-    font-size: 13px;
-    margin-bottom: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
 }
 
-h1 {
-    font-size: clamp(65px, 12vw, 125px);
-    letter-spacing: 12px;
-    font-weight: 900;
-    text-shadow: 0 0 60px #9857ff66;
+.hero h1 {
+    font-size: clamp(75px, 15vw, 155px);
+    font-weight: 950;
+    letter-spacing: 14px;
+    line-height: 1;
+    text-shadow: 0 0 70px #9655ff55;
+    animation: appear 1s ease;
 }
 
-h1 span {
-    color: var(--purple);
+.hero h1 span { color: var(--purple); }
+
+.hero h2 {
+    margin-top: 28px;
+    font-size: clamp(18px, 3vw, 28px);
+    font-weight: 500;
 }
 
 .hero p {
-    max-width: 600px;
     color: var(--muted);
-    font-size: 18px;
-    line-height: 1.7;
-    margin: 25px 0 35px;
+    max-width: 650px;
+    line-height: 1.8;
+    margin: 20px 0 35px;
+    font-size: 16px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .buttons {
     display: flex;
+    gap: 15px;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 15px;
 }
 
 .btn {
-    padding: 16px 28px;
+    display: inline-block;
+    padding: 16px 27px;
     border-radius: 12px;
-    text-decoration: none;
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 14px;
     transition: .3s;
 }
 
-.btn-primary {
-    background: var(--purple);
+.btn:hover { transform: translateY(-4px); }
+
+.primary {
     color: white;
-    box-shadow: 0 0 35px #9857ff55;
+    background: linear-gradient(110deg,#7835e8,#a66aff);
+    box-shadow: 0 0 35px #9655ff55;
 }
 
-.btn-secondary {
-    border: 1px solid #ffffff30;
+.secondary {
     color: white;
+    border: 1px solid var(--border);
+    background: #ffffff08;
 }
 
-.btn:hover {
-    transform: translateY(-4px);
-    filter: brightness(1.15);
-}
+section { padding: 105px 8%; }
 
-section {
-    padding: 100px 8%;
-}
-
-.section-title {
+.heading {
     text-align: center;
-    font-size: 38px;
+    font-size: clamp(30px,5vw,43px);
     margin-bottom: 15px;
 }
 
-.section-subtitle {
+.subtitle {
     text-align: center;
     color: var(--muted);
+    line-height: 1.8;
     margin-bottom: 55px;
-    line-height: 1.6;
 }
 
-.cards {
+.grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 20px;
     max-width: 1150px;
     margin: auto;
 }
 
 .card {
-    background: linear-gradient(145deg, #1b152c, #100d1b);
-    border: 1px solid #ffffff12;
-    border-radius: 20px;
     padding: 30px;
-    transition: .3s;
+    border-radius: 19px;
+    background: linear-gradient(145deg,#1a152b,#100d1b);
+    border: 1px solid var(--border);
+    transition: .35s;
 }
 
 .card:hover {
-    transform: translateY(-7px);
-    border-color: #9857ff88;
-    box-shadow: 0 15px 45px #0005;
+    transform: translateY(-8px);
+    border-color: #9655ff88;
+    box-shadow: 0 15px 50px #0005;
 }
 
-.card .icon {
+.icon {
     font-size: 32px;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 .card h3 {
+    font-size: 19px;
     margin-bottom: 12px;
-    font-size: 20px;
 }
 
 .card p {
     color: var(--muted);
-    line-height: 1.7;
     font-size: 14px;
+    line-height: 1.8;
 }
 
-.download {
+.products {
+    background: linear-gradient(180deg,transparent,#17102777,transparent);
+}
+
+.product {
+    padding: 40px;
+    border-radius: 22px;
+    background: linear-gradient(145deg,#211638,#100d1a);
+    border: 1px solid #9655ff44;
     text-align: center;
-    background: linear-gradient(135deg, #24133e, #100d1c);
-    border-top: 1px solid #9857ff33;
-    border-bottom: 1px solid #9857ff33;
 }
 
-.download-box {
-    max-width: 700px;
-    margin: auto;
-    padding: 50px 25px;
+.product h3 {
+    font-size: 27px;
+    margin: 15px 0;
 }
 
-.download-box h2 {
-    font-size: 38px;
-    margin-bottom: 20px;
-}
-
-.download-box p {
+.product p {
     color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 30px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.product .icon { font-size: 45px; }
+
+.product-label {
+    color: var(--light);
+    font-size: 11px;
+    letter-spacing: 3px;
 }
 
 .steps {
-    max-width: 850px;
+    max-width: 800px;
     margin: auto;
 }
 
 .step {
     display: flex;
     gap: 22px;
-    margin-bottom: 25px;
     padding: 25px;
-    background: var(--panel);
-    border: 1px solid #ffffff12;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    background: #151122;
     border-radius: 16px;
 }
 
 .number {
-    min-width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: #9857ff25;
-    color: var(--light);
+    min-width: 43px;
+    height: 43px;
     display: grid;
     place-items: center;
+    border-radius: 12px;
+    color: var(--light);
+    background: #9655ff22;
     font-weight: bold;
 }
 
 .step p {
     color: var(--muted);
-    line-height: 1.6;
+    line-height: 1.7;
     margin-top: 8px;
+    font-size: 14px;
 }
 
 .help {
     text-align: center;
+    background: #17102755;
 }
 
 .help p {
     color: var(--muted);
-    margin: 15px 0 25px;
-    line-height: 1.7;
+    line-height: 1.8;
+    margin: 20px 0 30px;
 }
 
 footer {
-    padding: 35px 20px;
+    padding: 45px 20px;
     text-align: center;
-    border-top: 1px solid #ffffff12;
-    color: #756d83;
-    font-size: 13px;
+    border-top: 1px solid var(--border);
 }
 
-@media(max-width: 700px) {
-    header {
-        padding: 18px 5%;
-    }
-    nav {
-        gap: 12px;
-    }
-    nav a {
-        font-size: 11px;
-    }
-    .logo {
-        font-size: 19px;
-    }
-    section {
-        padding: 75px 5%;
-    }
-    .step {
-        padding: 18px;
+footer p {
+    color: #756d83;
+    font-size: 12px;
+    margin-top: 13px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s, transform .7s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:750px) {
+    header { padding: 16px 5%; }
+    nav { gap: 12px; }
+    nav a { font-size: 11px; }
+    .header-button { display: none; }
+    .logo { font-size: 21px; }
+    section { padding: 75px 5%; }
+    .step { padding: 18px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 }
 </style>
@@ -309,169 +366,212 @@ footer {
 
 <body>
 
+<div class="background-glow">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+</div>
+
 <header>
     <div class="logo">NO<span>VA</span></div>
+
     <nav>
         <a href="#features">Возможности</a>
-        <a href="#download">Скачать</a>
+        <a href="#products">Продукты</a>
         <a href="#guide">Инструкция</a>
-        <a href="#help">Помощь</a>
     </nav>
+
+    <a class="header-button"
+       href="https://github.com/mot1906214-bit/NOVA-client/releases">
+       DOWNLOAD
+    </a>
 </header>
 
 <main>
+
 <section class="hero">
-    <div class="tag">✦ MINECRAFT JAVA • FABRIC</div>
+    <div class="status">✦ MINECRAFT JAVA • FABRIC</div>
+
     <h1>NO<span>VA</span></h1>
+
+    <h2>BEYOND THE GAME.</h2>
+
     <p>
-        Новый взгляд на Minecraft.
+        Новая экосистема для Minecraft.
         Удобный запуск, управление версиями,
-        визуальные возможности и собственная экосистема NOVA.
+        собственные визуальные возможности
+        и современный интерфейс.
     </p>
+
     <div class="buttons">
-        <a href="#download" class="btn btn-primary">Скачать NOVA</a>
-        <a href="#features" class="btn btn-secondary">Возможности</a>
+        <a href="#products" class="btn primary">Открыть продукты</a>
+        <a href="#features" class="btn secondary">Исследовать NOVA</a>
     </div>
 </section>
 
 <section id="features">
-    <h2 class="section-title">Возможности NOVA</h2>
-    <p class="section-subtitle">
-        Всё необходимое для удобной игры в одном месте.
+    <h2 class="heading">ВОЗМОЖНОСТИ</h2>
+    <p class="subtitle">
+        Всё необходимое для комфортной игры.
     </p>
 
-    <div class="cards">
-        <div class="card">
+    <div class="grid">
+        <div class="card reveal">
             <div class="icon">🚀</div>
             <h3>Быстрый запуск</h3>
-            <p>Запускай Minecraft Java через единый интерфейс NOVA Launcher.</p>
+            <p>Запускай Minecraft через единый интерфейс NOVA Launcher.</p>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
             <div class="icon">📦</div>
             <h3>Установка версий</h3>
-            <p>Устанавливай Minecraft и Fabric прямо из лаунчера.</p>
+            <p>Установка Minecraft и Fabric прямо из лаунчера.</p>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
             <div class="icon">🔍</div>
             <h3>Диагностика</h3>
-            <p>Проверяй файлы игры, Java, моды и игровые журналы для поиска ошибок.</p>
+            <p>Проверка игровых файлов, Java и журналов ошибок.</p>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
             <div class="icon">🎨</div>
-            <h3>Фиолетовый интерфейс</h3>
-            <p>Единый стиль NOVA с красивым оформлением и настройками.</p>
+            <h3>Персонализация</h3>
+            <p>Фиолетовый стиль, настройки и визуальные эффекты.</p>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
             <div class="icon">🧩</div>
             <h3>NOVA Client</h3>
             <p>Визуальное дополнение Minecraft с собственным меню и HUD.</p>
         </div>
 
-        <div class="card">
+        <div class="card reveal">
             <div class="icon">🛠️</div>
-            <h3>Помощь</h3>
-            <p>Инструкции по установке, запуску и устранению проблем.</p>
+            <h3>Поддержка</h3>
+            <p>Инструкции и помощь при возникновении ошибок.</p>
         </div>
     </div>
 </section>
 
-<section class="download" id="download">
-    <div class="download-box">
-        <h2>Начни с NOVA</h2>
-        <p>
-            Здесь будут размещены актуальные версии
-            NOVA Launcher и NOVA Client.
-            Загрузка появится после публикации файлов релиза.
-        </p>
-        <div class="buttons">
-            <a class="btn btn-primary"
+<section class="products" id="products">
+    <h2 class="heading">ПРОДУКТЫ NOVA</h2>
+    <p class="subtitle">
+        Два проекта. Одна экосистема.
+    </p>
+
+    <div class="grid">
+        <div class="product reveal">
+            <div class="icon">🚀</div>
+            <div class="product-label">DESKTOP APPLICATION</div>
+            <h3>NOVA Launcher</h3>
+            <p>
+                Управление версиями Minecraft, установка Fabric,
+                запуск игры и диагностика.
+            </p>
+            <a class="btn primary"
                href="https://github.com/mot1906214-bit/NOVA-client/releases">
-               Скачать Launcher
+               Скачать через GitHub
             </a>
-            <a class="btn btn-secondary"
+        </div>
+
+        <div class="product reveal">
+            <div class="icon">💜</div>
+            <div class="product-label">FABRIC MOD</div>
+            <h3>NOVA Client</h3>
+            <p>
+                Визуальный клиент Minecraft с фиолетовым
+                оформлением и собственным интерфейсом.
+            </p>
+            <a class="btn secondary"
                href="https://github.com/mot1906214-bit/NOVA-client/releases">
-               Скачать Client
+               Скачать через GitHub
             </a>
         </div>
     </div>
 </section>
 
 <section id="guide">
-    <h2 class="section-title">Первый запуск</h2>
-    <p class="section-subtitle">
-        Как начать пользоваться NOVA.
-    </p>
+    <h2 class="heading">ПЕРВЫЙ ЗАПУСК</h2>
+    <p class="subtitle">Начни пользоваться NOVA за несколько шагов.</p>
 
     <div class="steps">
-        <div class="step">
+        <div class="step reveal">
             <div class="number">01</div>
             <div>
-                <h3>Установи Minecraft Java</h3>
-                <p>Подготовь Minecraft Java Edition и необходимые игровые файлы.</p>
+                <h3>Подготовь Minecraft</h3>
+                <p>Установи Minecraft Java Edition и подготовь игровые файлы.</p>
             </div>
         </div>
 
-        <div class="step">
+        <div class="step reveal">
             <div class="number">02</div>
             <div>
                 <h3>Установи NOVA Launcher</h3>
-                <p>Скачай лаунчер и запусти его на компьютере с Java 21.</p>
+                <p>Скачай лаунчер с GitHub и запусти его. Для нашей версии требуется Java 21.</p>
             </div>
         </div>
 
-        <div class="step">
+        <div class="step reveal">
             <div class="number">03</div>
             <div>
                 <h3>Установи Fabric</h3>
-                <p>Открой раздел «Версии» и установи необходимую версию Fabric.</p>
+                <p>Открой раздел «Версии» и установи подходящую версию Fabric.</p>
             </div>
         </div>
 
-        <div class="step">
+        <div class="step reveal">
             <div class="number">04</div>
             <div>
-                <h3>Установи NOVA Client</h3>
-                <p>Помести файл клиента в папку mods нужной игровой директории.</p>
+                <h3>Добавь NOVA Client</h3>
+                <p>Помести JAR-файл клиента в папку mods игровой директории.</p>
             </div>
         </div>
 
-        <div class="step">
+        <div class="step reveal">
             <div class="number">05</div>
             <div>
-                <h3>Запускай игру!</h3>
-                <p>Введи никнейм, выбери версию и нажми кнопку запуска.</p>
+                <h3>Запускай игру</h3>
+                <p>Введи никнейм, выбери версию и запускай Minecraft.</p>
             </div>
         </div>
     </div>
 </section>
 
-<section id="help" class="help">
-    <h2 class="section-title">Нужна помощь?</h2>
+<section class="help" id="help">
+    <h2 class="heading">НУЖНА ПОМОЩЬ?</h2>
     <p>
-        Возникла ошибка или не получается запустить игру?<br>
-        Загляни в репозиторий проекта NOVA.
+        Нашёл ошибку или хочешь сообщить о проблеме?<br>
+        Открой раздел Issues на GitHub.
     </p>
-    <a class="btn btn-primary"
+    <a class="btn primary"
        href="https://github.com/mot1906214-bit/NOVA-client/issues">
        Сообщить об ошибке
     </a>
 </section>
+
 </main>
 
 <footer>
     <div class="logo">NO<span>VA</span></div>
-    <p style="margin-top:15px">
-        NOVA Launcher • Minecraft Java 1.21.11
-    </p>
-    <p style="margin-top:10px">
-        Неофициальный проект. Не связан с Mojang или Microsoft.
-    </p>
-    <p style="margin-top:10px">© 2026 NOVA Project</p>
+    <p>NOVA Launcher • Minecraft Java 1.21.11</p>
+    <p>Неофициальный проект. Не связан с Mojang или Microsoft.</p>
+    <p>© 2026 NOVA Project</p>
 </footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+</script>
 
 </body>
 </html>
