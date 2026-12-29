@@ -6,359 +6,465 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090711">
 <title>NOVA — Beyond Minecraft</title>
-<meta name="description" content="NOVA — собственная экосистема для Minecraft Java Edition.">
+<meta name="description" content="NOVA — экосистема для Minecraft Java Edition.">
 
 <style>
 :root {
-    --bg: #080710;
-    --panel: #151124;
-    --purple: #9655ff;
-    --light: #c9aaff;
-    --text: #f7f2ff;
-    --muted: #a69bb9;
-    --border: rgba(255,255,255,.09);
+    --bg:#080710;
+    --panel:#151124;
+    --purple:#9655ff;
+    --light:#c9aaff;
+    --text:#f7f2ff;
+    --muted:#a69bb9;
+    --border:rgba(255,255,255,.09);
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
 }
 
 body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Inter, Arial, sans-serif;
-    overflow-x: hidden;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,Arial,sans-serif;
+    overflow-x:hidden;
 }
 
-a { text-decoration: none; }
+a {text-decoration:none;}
 
 .background-glow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    overflow: hidden;
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+    overflow:hidden;
 }
 
 .glow {
-    position: absolute;
-    width: 500px;
-    height: 500px;
-    background: #782aff;
-    filter: blur(180px);
-    opacity: .17;
-    border-radius: 50%;
-    animation: float 10s infinite alternate ease-in-out;
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#782aff;
+    filter:blur(180px);
+    opacity:.17;
+    border-radius:50%;
+    animation:float 10s infinite alternate ease-in-out;
 }
 
-.glow.one { top: -250px; left: 20%; }
-.glow.two { bottom: -300px; right: -100px; opacity: .12; }
+.glow.one {top:-250px;left:20%;}
+.glow.two {bottom:-300px;right:-100px;opacity:.12;}
 
 @keyframes float {
-    from { transform: translate(0,0); }
-    to { transform: translate(100px,80px); }
+    to {transform:translate(100px,80px);}
 }
 
 header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    padding: 20px 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    z-index: 100;
-    background: rgba(8,7,16,.78);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:100;
+    background:rgba(8,7,16,.85);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
 }
 
 .logo {
-    color: white;
-    font-size: 26px;
-    font-weight: 950;
-    letter-spacing: 5px;
+    color:white;
+    font-size:26px;
+    font-weight:950;
+    letter-spacing:5px;
 }
 
-.logo span { color: var(--purple); }
+.logo span {color:var(--purple);}
 
 nav {
-    display: flex;
-    gap: 30px;
+    display:flex;
+    gap:25px;
 }
 
 nav a {
-    color: var(--muted);
-    font-size: 14px;
-    transition: .25s;
+    color:var(--muted);
+    font-size:14px;
+    transition:.25s;
 }
 
-nav a:hover { color: white; }
+nav a:hover {color:white;}
 
 .header-button {
-    color: white;
-    padding: 11px 20px;
-    background: #9655ff22;
-    border: 1px solid #9655ff66;
-    border-radius: 10px;
-    font-size: 13px;
-    transition: .3s;
+    color:white;
+    padding:11px 20px;
+    background:#9655ff22;
+    border:1px solid #9655ff66;
+    border-radius:10px;
+    font-size:13px;
+    transition:.3s;
 }
 
-.header-button:hover {
-    background: var(--purple);
-}
+.header-button:hover {background:var(--purple);}
 
 .hero {
-    min-height: 100vh;
-    padding: 150px 20px 100px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    min-height:100vh;
+    padding:150px 20px 100px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
 }
 
 .status {
-    padding: 10px 18px;
-    border-radius: 50px;
-    border: 1px solid #9655ff55;
-    background: #9655ff12;
-    color: var(--light);
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 35px;
+    padding:10px 18px;
+    border-radius:50px;
+    border:1px solid #9655ff55;
+    background:#9655ff12;
+    color:var(--light);
+    font-size:12px;
+    letter-spacing:2px;
+    margin-bottom:35px;
 }
 
 .hero h1 {
-    font-size: clamp(75px, 15vw, 155px);
-    font-weight: 950;
-    letter-spacing: 14px;
-    line-height: 1;
-    text-shadow: 0 0 70px #9655ff55;
-    animation: appear 1s ease;
+    font-size:clamp(75px,15vw,155px);
+    font-weight:950;
+    letter-spacing:14px;
+    line-height:1;
+    text-shadow:0 0 70px #9655ff55;
+    animation:appear 1s ease;
 }
 
-.hero h1 span { color: var(--purple); }
+.hero h1 span {color:var(--purple);}
 
 .hero h2 {
-    margin-top: 28px;
-    font-size: clamp(18px, 3vw, 28px);
-    font-weight: 500;
+    margin-top:28px;
+    font-size:clamp(18px,3vw,28px);
+    font-weight:500;
 }
 
 .hero p {
-    color: var(--muted);
-    max-width: 650px;
-    line-height: 1.8;
-    margin: 20px 0 35px;
-    font-size: 16px;
+    color:var(--muted);
+    max-width:650px;
+    line-height:1.8;
+    margin:20px 0 35px;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(25px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {opacity:0;transform:translateY(25px);}
+    to {opacity:1;transform:translateY(0);}
 }
 
 .buttons {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
 }
 
 .btn {
-    display: inline-block;
-    padding: 16px 27px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 14px;
-    transition: .3s;
+    display:inline-block;
+    padding:15px 25px;
+    border-radius:12px;
+    font-weight:700;
+    font-size:14px;
+    transition:.3s;
+    cursor:pointer;
 }
 
-.btn:hover { transform: translateY(-4px); }
+.btn:hover {transform:translateY(-4px);}
 
 .primary {
-    color: white;
-    background: linear-gradient(110deg,#7835e8,#a66aff);
-    box-shadow: 0 0 35px #9655ff55;
+    color:white;
+    background:linear-gradient(110deg,#7835e8,#a66aff);
+    box-shadow:0 0 35px #9655ff55;
 }
 
 .secondary {
-    color: white;
-    border: 1px solid var(--border);
-    background: #ffffff08;
+    color:white;
+    border:1px solid var(--border);
+    background:#ffffff08;
 }
 
-section { padding: 105px 8%; }
+section {padding:100px 8%;}
 
 .heading {
-    text-align: center;
-    font-size: clamp(30px,5vw,43px);
-    margin-bottom: 15px;
+    text-align:center;
+    font-size:clamp(30px,5vw,43px);
+    margin-bottom:15px;
 }
 
 .subtitle {
-    text-align: center;
-    color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 55px;
+    text-align:center;
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:50px;
 }
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-    gap: 20px;
-    max-width: 1150px;
-    margin: auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;
+    max-width:1150px;
+    margin:auto;
 }
 
 .card {
-    padding: 30px;
-    border-radius: 19px;
-    background: linear-gradient(145deg,#1a152b,#100d1b);
-    border: 1px solid var(--border);
-    transition: .35s;
+    padding:30px;
+    border-radius:19px;
+    background:linear-gradient(145deg,#1a152b,#100d1b);
+    border:1px solid var(--border);
+    transition:.35s;
 }
 
 .card:hover {
-    transform: translateY(-8px);
-    border-color: #9655ff88;
-    box-shadow: 0 15px 50px #0005;
+    transform:translateY(-8px);
+    border-color:#9655ff88;
 }
 
 .icon {
-    font-size: 32px;
-    margin-bottom: 22px;
+    font-size:32px;
+    margin-bottom:22px;
 }
 
-.card h3 {
-    font-size: 19px;
-    margin-bottom: 12px;
-}
+.card h3 {margin-bottom:12px;}
 
 .card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.8;
 }
 
 .products {
-    background: linear-gradient(180deg,transparent,#17102777,transparent);
+    background:linear-gradient(180deg,transparent,#17102777,transparent);
 }
 
 .product {
-    padding: 40px;
-    border-radius: 22px;
-    background: linear-gradient(145deg,#211638,#100d1a);
-    border: 1px solid #9655ff44;
-    text-align: center;
+    padding:40px;
+    border-radius:22px;
+    background:linear-gradient(145deg,#211638,#100d1a);
+    border:1px solid #9655ff44;
+    text-align:center;
 }
 
 .product h3 {
-    font-size: 27px;
-    margin: 15px 0;
+    font-size:27px;
+    margin:15px 0;
 }
 
 .product p {
-    color: var(--muted);
-    line-height: 1.8;
-    margin-bottom: 25px;
+    color:var(--muted);
+    line-height:1.8;
+    margin-bottom:25px;
 }
-
-.product .icon { font-size: 45px; }
 
 .product-label {
-    color: var(--light);
-    font-size: 11px;
-    letter-spacing: 3px;
+    color:var(--light);
+    font-size:11px;
+    letter-spacing:3px;
 }
 
-.steps {
-    max-width: 800px;
-    margin: auto;
+/* HELP CENTER */
+
+.help-center {
+    background:linear-gradient(180deg,#17102755,transparent);
 }
 
-.step {
-    display: flex;
-    gap: 22px;
-    padding: 25px;
-    margin-bottom: 16px;
-    border: 1px solid var(--border);
-    background: #151122;
-    border-radius: 16px;
+.help-intro {
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 45px;
+    color:var(--muted);
+    line-height:1.8;
 }
 
-.number {
-    min-width: 43px;
-    height: 43px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    color: var(--light);
-    background: #9655ff22;
-    font-weight: bold;
+.help-container {
+    max-width:900px;
+    margin:auto;
 }
 
-.step p {
-    color: var(--muted);
-    line-height: 1.7;
-    margin-top: 8px;
-    font-size: 14px;
+.help-group {
+    margin-bottom:18px;
+    border:1px solid #9655ff35;
+    border-radius:17px;
+    overflow:hidden;
+    background:linear-gradient(145deg,#191329,#100d1b);
 }
 
-.help {
-    text-align: center;
-    background: #17102755;
+.help-group > summary {
+    padding:23px;
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:18px;
+    font-weight:700;
 }
 
-.help p {
-    color: var(--muted);
-    line-height: 1.8;
-    margin: 20px 0 30px;
+.help-group > summary::-webkit-details-marker,
+.help-item > summary::-webkit-details-marker {
+    display:none;
+}
+
+.help-group > summary::after,
+.help-item > summary::after {
+    content:"⌄";
+    color:var(--light);
+    font-size:23px;
+    transition:.25s;
+}
+
+.help-group[open] > summary::after,
+.help-item[open] > summary::after {
+    transform:rotate(180deg);
+}
+
+.help-group > summary:hover,
+.help-item > summary:hover {
+    background:#9655ff12;
+}
+
+.help-content {
+    padding:0 20px 20px;
+}
+
+.help-item {
+    margin-top:10px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    background:#ffffff04;
+}
+
+.help-item > summary {
+    padding:17px;
+    cursor:pointer;
+    list-style:none;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.help-text {
+    padding:5px 18px 20px;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.85;
+}
+
+.help-text p {margin:10px 0;}
+
+.help-text ol,
+.help-text ul {
+    padding-left:22px;
+    margin:12px 0;
+}
+
+.help-text li {margin:7px 0;}
+
+.help-text strong {color:var(--text);}
+
+.help-link {
+    display:inline-block;
+    color:var(--light);
+    border:1px solid #9655ff66;
+    background:#9655ff15;
+    border-radius:8px;
+    padding:9px 14px;
+    margin-top:10px;
+    transition:.25s;
+}
+
+.help-link:hover {
+    background:#9655ff35;
+    color:white;
+}
+
+.note {
+    padding:13px 15px;
+    margin-top:14px;
+    border-left:3px solid var(--purple);
+    background:#9655ff12;
+    border-radius:5px;
+}
+
+.help-small {
+    font-size:12px;
+    color:#827791;
+    margin-top:10px;
+}
+
+.help-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+/* FOOTER */
+
+.help-contact {
+    text-align:center;
+    margin-top:35px;
+    padding:30px;
+    background:#17102755;
+    border:1px solid var(--border);
+    border-radius:16px;
+}
+
+.help-contact p {
+    color:var(--muted);
+    margin:12px 0 20px;
+    line-height:1.8;
 }
 
 footer {
-    padding: 45px 20px;
-    text-align: center;
-    border-top: 1px solid var(--border);
+    padding:45px 20px;
+    text-align:center;
+    border-top:1px solid var(--border);
 }
 
 footer p {
-    color: #756d83;
-    font-size: 12px;
-    margin-top: 13px;
+    color:#756d83;
+    font-size:12px;
+    margin-top:13px;
 }
 
 .reveal {
-    opacity: 0;
-    transform: translateY(25px);
-    transition: opacity .7s, transform .7s;
+    opacity:0;
+    transform:translateY(25px);
+    transition:opacity .7s,transform .7s;
 }
 
 .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
+    opacity:1;
+    transform:translateY(0);
 }
 
 @media(max-width:750px) {
-    header { padding: 16px 5%; }
-    nav { gap: 12px; }
-    nav a { font-size: 11px; }
-    .header-button { display: none; }
-    .logo { font-size: 21px; }
-    section { padding: 75px 5%; }
-    .step { padding: 18px; }
+    header {padding:15px 5%;}
+    nav {gap:12px;}
+    nav a {font-size:11px;}
+    .header-button {display:none;}
+    .logo {font-size:21px;}
+    section {padding:75px 5%;}
+    .help-group > summary {font-size:15px;padding:18px;}
+    .help-content {padding:0 12px 15px;}
 }
 
 @media(prefers-reduced-motion:reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-        scroll-behavior: auto !important;
+    *,*::before,*::after {
+        animation:none!important;
+        transition:none!important;
+        scroll-behavior:auto!important;
     }
 }
 </style>
@@ -377,7 +483,7 @@ footer p {
     <nav>
         <a href="#features">Возможности</a>
         <a href="#products">Продукты</a>
-        <a href="#guide">Инструкция</a>
+        <a href="#guide">Помощь</a>
     </nav>
 
     <a class="header-button"
@@ -410,9 +516,7 @@ footer p {
 
 <section id="features">
     <h2 class="heading">ВОЗМОЖНОСТИ</h2>
-    <p class="subtitle">
-        Всё необходимое для комфортной игры.
-    </p>
+    <p class="subtitle">Всё необходимое для комфортной игры.</p>
 
     <div class="grid">
         <div class="card reveal">
@@ -448,16 +552,14 @@ footer p {
         <div class="card reveal">
             <div class="icon">🛠️</div>
             <h3>Поддержка</h3>
-            <p>Инструкции и помощь при возникновении ошибок.</p>
+            <p>Подробные инструкции и помощь при возникновении ошибок.</p>
         </div>
     </div>
 </section>
 
 <section class="products" id="products">
     <h2 class="heading">ПРОДУКТЫ NOVA</h2>
-    <p class="subtitle">
-        Два проекта. Одна экосистема.
-    </p>
+    <p class="subtitle">Два проекта. Одна экосистема.</p>
 
     <div class="grid">
         <div class="product reveal">
@@ -469,8 +571,8 @@ footer p {
                 запуск игры и диагностика.
             </p>
             <a class="btn primary"
-               href="https://github.com/mot1906214-bit/NOVA-client/releases">
-               Скачать через GitHub
+               href="https://github.com/mot1906214-bit/NOVA-client/releases/download/v1.0.0/NOVA-Launcher-1.0.jar">
+               Скачать Launcher
             </a>
         </div>
 
@@ -483,70 +585,460 @@ footer p {
                 оформлением и собственным интерфейсом.
             </p>
             <a class="btn secondary"
-               href="https://github.com/mot1906214-bit/NOVA-client/releases">
-               Скачать через GitHub
+               href="https://github.com/mot1906214-bit/NOVA-client/releases/download/v1.0.0/nova-client-1.0.0.jar">
+               Скачать Client
             </a>
         </div>
     </div>
 </section>
 
-<section id="guide">
-    <h2 class="heading">ПЕРВЫЙ ЗАПУСК</h2>
-    <p class="subtitle">Начни пользоваться NOVA за несколько шагов.</p>
+<!-- HELP CENTER -->
 
-    <div class="steps">
-        <div class="step reveal">
-            <div class="number">01</div>
-            <div>
-                <h3>Подготовь Minecraft</h3>
-                <p>Установи Minecraft Java Edition и подготовь игровые файлы.</p>
-            </div>
-        </div>
+<section class="help-center" id="guide">
+    <h2 class="heading">ЦЕНТР ПОМОЩИ NOVA</h2>
 
-        <div class="step reveal">
-            <div class="number">02</div>
-            <div>
-                <h3>Установи NOVA Launcher</h3>
-                <p>Скачай лаунчер с GitHub и запусти его. Для нашей версии требуется Java 21.</p>
-            </div>
-        </div>
-
-        <div class="step reveal">
-            <div class="number">03</div>
-            <div>
-                <h3>Установи Fabric</h3>
-                <p>Открой раздел «Версии» и установи подходящую версию Fabric.</p>
-            </div>
-        </div>
-
-        <div class="step reveal">
-            <div class="number">04</div>
-            <div>
-                <h3>Добавь NOVA Client</h3>
-                <p>Помести JAR-файл клиента в папку mods игровой директории.</p>
-            </div>
-        </div>
-
-        <div class="step reveal">
-            <div class="number">05</div>
-            <div>
-                <h3>Запускай игру</h3>
-                <p>Введи никнейм, выбери версию и запускай Minecraft.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="help" id="help">
-    <h2 class="heading">НУЖНА ПОМОЩЬ?</h2>
-    <p>
-        Нашёл ошибку или хочешь сообщить о проблеме?<br>
-        Открой раздел Issues на GitHub.
+    <p class="help-intro">
+        Здесь собраны подробные инструкции по установке,
+        настройке и использованию NOVA.
+        Открывай интересующий раздел и следуй шагам.
     </p>
-    <a class="btn primary"
-       href="https://github.com/mot1906214-bit/NOVA-client/issues">
-       Сообщить об ошибке
-    </a>
+
+    <div class="help-container">
+
+        <!-- LAUNCHER -->
+
+        <details class="help-group">
+            <summary>🚀 Установка NOVA Launcher</summary>
+            <div class="help-content">
+
+                <details class="help-item">
+                    <summary>1.1 — Что такое Java и зачем она нужна?</summary>
+                    <div class="help-text">
+                        <p>
+                            Java — это программная платформа, необходимая
+                            для запуска нашего лаунчера.
+                        </p>
+                        <p>
+                            NOVA Launcher создан на Java, поэтому перед
+                            запуском нужно установить Java 21.
+                        </p>
+                        <strong>Что нужно сделать:</strong>
+                        <ol>
+                            <li>Открой официальный сайт Java.</li>
+                            <li>Выбери версию Java 21 для Windows.</li>
+                            <li>Скачай установщик.</li>
+                            <li>Запусти скачанный файл.</li>
+                        </ol>
+                        <a class="help-link"
+                           href="https://adoptium.net/temurin/releases/?version=21"
+                           target="_blank" rel="noopener">
+                           Скачать Java 21
+                        </a>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>1.2 — Как установить Java 21?</summary>
+                    <div class="help-text">
+                        <ol>
+                            <li>Открой скачанный установщик Java.</li>
+                            <li>Разреши запуск установщика Windows.</li>
+                            <li>Следуй инструкциям установки.</li>
+                            <li>Дождись завершения.</li>
+                        </ol>
+                        <p>
+                            После установки рекомендуется проверить,
+                            что Java доступна системе.
+                        </p>
+                        <strong>Как проверить:</strong>
+                        <ol>
+                            <li>Открой PowerShell.</li>
+                            <li>Введи команду <code>java -version</code>.</li>
+                            <li>Нажми Enter.</li>
+                        </ol>
+                        <div class="note">
+                            Если отображается версия 21, Java установлена.
+                        </div>
+                        <a class="help-link"
+                           href="https://adoptium.net/temurin/releases/?version=21"
+                           target="_blank" rel="noopener">
+                           Официальная загрузка Java
+                        </a>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>1.3 — Как скачать NOVA Launcher?</summary>
+                    <div class="help-text">
+                        <p>Для скачивания лаунчера выполни следующие действия:</p>
+                        <ol>
+                            <li>Нажми кнопку скачивания ниже.</li>
+                            <li>Откроется страница GitHub Releases.</li>
+                            <li>Найди файл <strong>NOVA-Launcher-1.0.jar</strong>.</li>
+                            <li>Нажми на название файла.</li>
+                            <li>Дождись окончания загрузки.</li>
+                        </ol>
+                        <div class="note">
+                            Файл обычно сохраняется в папке «Загрузки» Windows.
+                        </div>
+                        <a class="help-link"
+                           href="https://github.com/mot1906214-bit/NOVA-client/releases/download/v1.0.0/NOVA-Launcher-1.0.jar">
+                           Скачать NOVA Launcher
+                        </a>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>1.4 — Как запустить файл .jar?</summary>
+                    <div class="help-text">
+                        <p>
+                            Файл с окончанием .jar — это Java-программа.
+                            Он отличается от обычного установщика .exe.
+                        </p>
+                        <strong>Способ запуска:</strong>
+                        <ol>
+                            <li>Найди скачанный NOVA-Launcher-1.0.jar.</li>
+                            <li>Открой папку, в которой он находится.</li>
+                            <li>Попробуй открыть файл через Java.</li>
+                        </ol>
+                        <p><strong>Если двойной щелчок не работает:</strong></p>
+                        <ol>
+                            <li>Открой PowerShell.</li>
+                            <li>Перейди в папку со скачанным файлом.</li>
+                            <li>Выполни команду:</li>
+                        </ol>
+                        <code>java -jar "NOVA-Launcher-1.0.jar"</code>
+                        <div class="note">
+                            Если появится ошибка, сохрани её текст.
+                            Он поможет определить причину проблемы.
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </details>
+
+        <!-- CLIENT -->
+
+        <details class="help-group">
+            <summary>💜 Установка NOVA Client</summary>
+            <div class="help-content">
+
+                <details class="help-item">
+                    <summary>2.1 — Что понадобится для установки?</summary>
+                    <div class="help-text">
+                        <p>Для работы NOVA Client необходимы:</p>
+                        <ul>
+                            <li>Minecraft Java Edition 1.21.11.</li>
+                            <li>Fabric Loader.</li>
+                            <li>Java 21.</li>
+                            <li>Файл NOVA Client.</li>
+                        </ul>
+                        <p>
+                            NOVA Client является модом Fabric,
+                            поэтому обычный запуск Minecraft без Fabric
+                            не загрузит его.
+                        </p>
+                        <a class="help-link"
+                           href="https://fabricmc.net/use/installer/"
+                           target="_blank" rel="noopener">
+                           Сайт Fabric
+                        </a>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>2.2 — Как установить Fabric?</summary>
+                    <div class="help-text">
+                        <ol>
+                            <li>Открой официальный сайт Fabric.</li>
+                            <li>Скачай установщик для своей системы.</li>
+                            <li>Открой установщик.</li>
+                            <li>Выбери Minecraft 1.21.11.</li>
+                            <li>Выбери подходящую версию Fabric Loader.</li>
+                            <li>Выполни установку.</li>
+                        </ol>
+                        <div class="note">
+                            Если ты используешь NOVA Launcher, можно
+                            воспользоваться его разделом «Версии»
+                            для установки Fabric.
+                        </div>
+                        <a class="help-link"
+                           href="https://fabricmc.net/use/installer/"
+                           target="_blank" rel="noopener">
+                           Скачать Fabric
+                        </a>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>2.3 — Как скачать NOVA Client?</summary>
+                    <div class="help-text">
+                        <ol>
+                            <li>Нажми кнопку скачивания.</li>
+                            <li>Откроется страница GitHub Releases.</li>
+                            <li>Найди <strong>nova-client-1.0.0.jar</strong>.</li>
+                            <li>Нажми на файл.</li>
+                            <li>Дождись окончания загрузки.</li>
+                        </ol>
+                        <a class="help-link"
+                           href="https://github.com/mot1906214-bit/NOVA-client/releases/download/v1.0.0/nova-client-1.0.0.jar">
+                           Скачать NOVA Client
+                        </a>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>2.4 — Где находится папка mods?</summary>
+                    <div class="help-text">
+                        <p>
+                            Папка mods предназначена для установки модов Minecraft.
+                        </p>
+                        <p><strong>Если используешь стандартную папку Minecraft:</strong></p>
+                        <ol>
+                            <li>Нажми Win + R.</li>
+                            <li>Введи <code>%appdata%\.minecraft</code>.</li>
+                            <li>Найди папку mods.</li>
+                        </ol>
+                        <p><strong>Если используешь NOVA Launcher:</strong></p>
+                        <p>
+                            По умолчанию игровая директория NOVA Launcher:
+                        </p>
+                        <code>%USERPROFILE%\NOVA\Game\mods</code>
+                        <div class="note">
+                            Если папки mods нет, её можно создать самостоятельно
+                            внутри используемой игровой директории.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>2.5 — Как установить NOVA Client?</summary>
+                    <div class="help-text">
+                        <ol>
+                            <li>Найди скачанный файл nova-client-1.0.0.jar.</li>
+                            <li>Открой игровую папку mods.</li>
+                            <li>Перемести файл мода в эту папку.</li>
+                            <li>Убедись, что файл находится внутри mods.</li>
+                            <li>Запусти Minecraft с профилем Fabric 1.21.11.</li>
+                        </ol>
+                        <div class="note">
+                            Не нужно открывать JAR-файл мода двойным щелчком.
+                            Minecraft загрузит его самостоятельно через Fabric.
+                        </div>
+                        <a class="help-link"
+                           href="https://github.com/mot1906214-bit/NOVA-client/releases">
+                           Все релизы NOVA
+                        </a>
+                    </div>
+                </details>
+
+            </div>
+        </details>
+
+        <!-- LAUNCHER GUIDE -->
+
+        <details class="help-group">
+            <summary>🖥️ Знакомство с NOVA Launcher</summary>
+            <div class="help-content">
+
+                <details class="help-item">
+                    <summary>3.1 — Главная страница</summary>
+                    <div class="help-text">
+                        <p>
+                            Главная страница — основной экран NOVA Launcher.
+                        </p>
+                        <p>Здесь находится управление запуском Minecraft.</p>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>3.2 — Раздел «Аккаунт»</summary>
+                    <div class="help-text">
+                        <p>
+                            В этом разделе находится поле для ввода игрового никнейма.
+                        </p>
+                        <p>
+                            Возможности входа зависят от используемого
+                            режима авторизации и требований сервера.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>3.3 — Раздел «Версии»</summary>
+                    <div class="help-text">
+                        <p>
+                            Здесь находятся инструменты установки Minecraft
+                            и Fabric.
+                        </p>
+                        <p>
+                            Для NOVA Client используй Minecraft 1.21.11
+                            и совместимый Fabric Loader.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>3.4 — Раздел «Мастерская»</summary>
+                    <div class="help-text">
+                        <p>
+                            Раздел предназначен для дополнительных
+                            материалов и возможностей NOVA.
+                        </p>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>3.5 — Раздел «Настройки»</summary>
+                    <div class="help-text">
+                        <p>
+                            Здесь находятся настройки интерфейса лаунчера.
+                        </p>
+                    </div>
+                </details>
+
+            </div>
+        </details>
+
+        <!-- TROUBLESHOOTING -->
+
+        <details class="help-group">
+            <summary>🛠️ Решение проблем</summary>
+            <div class="help-content">
+
+                <details class="help-item">
+                    <summary>4.1 — Лаунчер не открывается</summary>
+                    <div class="help-text">
+                        <p>Проверь следующие пункты:</p>
+                        <ol>
+                            <li>Установлена ли Java 21.</li>
+                            <li>Правильно ли скачан файл лаунчера.</li>
+                            <li>Не повреждён ли JAR-файл.</li>
+                        </ol>
+                        <p>
+                            Для получения подробной ошибки открой PowerShell
+                            и запусти лаунчер командой:
+                        </p>
+                        <code>java -jar "NOVA-Launcher-1.0.jar"</code>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>4.2 — Minecraft выдаёт ошибку -1</summary>
+                    <div class="help-text">
+                        <p>
+                            Ошибка -1 может возникать по разным причинам.
+                            Одного универсального решения нет.
+                        </p>
+                        <p>Для поиска причины:</p>
+                        <ol>
+                            <li>Открой игровую директорию.</li>
+                            <li>Перейди в папку logs.</li>
+                            <li>Найди файл latest.log.</li>
+                            <li>Сохрани его для диагностики.</li>
+                        </ol>
+                        <div class="note">
+                            Не удаляй моды и игровые файлы наугад.
+                            Сначала нужно выяснить причину ошибки.
+                        </div>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>4.3 — Fabric не видит NOVA Client</summary>
+                    <div class="help-text">
+                        <ol>
+                            <li>Убедись, что используется Fabric.</li>
+                            <li>Проверь версию Minecraft 1.21.11.</li>
+                            <li>Проверь, что файл лежит в правильной папке mods.</li>
+                            <li>Убедись, что скачан основной JAR, а не sources.</li>
+                        </ol>
+                    </div>
+                </details>
+
+                <details class="help-item">
+                    <summary>4.4 — Где сообщить об ошибке?</summary>
+                    <div class="help-text">
+                        <p>
+                            Если самостоятельно решить проблему не получилось,
+                            можно создать обращение на GitHub.
+                        </p>
+                        <a class="help-link"
+                           href="https://github.com/mot1906214-bit/NOVA-client/issues"
+                           target="_blank" rel="noopener">
+                           Сообщить об ошибке
+                        </a>
+                    </div>
+                </details>
+
+            </div>
+        </details>
+
+        <!-- LINKS -->
+
+        <details class="help-group">
+            <summary>🔗 Все полезные ссылки</summary>
+            <div class="help-content">
+                <div class="help-text">
+                    <p><strong>Продукты:</strong></p>
+                    <div class="help-buttons">
+                        <a class="help-link"
+                           href="https://github.com/mot1906214-bit/NOVA-client/releases/download/v1.0.0/NOVA-Launcher-1.0.jar">
+                           NOVA Launcher
+                        </a>
+                        <a class="help-link"
+                           href="https://github.com/mot1906214-bit/NOVA-client/releases/download/v1.0.0/nova-client-1.0.0.jar">
+                           NOVA Client
+                        </a>
+                    </div>
+
+                    <p><strong>Официальные инструменты:</strong></p>
+                    <div class="help-buttons">
+                        <a class="help-link"
+                           href="https://adoptium.net/temurin/releases/?version=21"
+                           target="_blank" rel="noopener">
+                           Java 21
+                        </a>
+                        <a class="help-link"
+                           href="https://fabricmc.net/use/installer/"
+                           target="_blank" rel="noopener">
+                           Fabric
+                        </a>
+                    </div>
+
+                    <p><strong>Проект NOVA:</strong></p>
+                    <div class="help-buttons">
+                        <a class="help-link"
+                           href="https://github.com/mot1906214-bit/NOVA-client">
+                           GitHub
+                        </a>
+                        <a class="help-link"
+                           href="https://github.com/mot1906214-bit/NOVA-client/releases">
+                           Releases
+                        </a>
+                        <a class="help-link"
+                           href="https://github.com/mot1906214-bit/NOVA-client/issues">
+                           Issues
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <div class="help-contact">
+            <h3>Не нашёл ответ?</h3>
+            <p>
+                Если инструкция не помогла, сообщи о проблеме
+                в разделе Issues на GitHub.
+            </p>
+            <a class="btn primary"
+               href="https://github.com/mot1906214-bit/NOVA-client/issues">
+               Получить помощь
+            </a>
+        </div>
+
+    </div>
 </section>
 
 </main>
@@ -566,7 +1058,7 @@ const observer = new IntersectionObserver(entries => {
             observer.unobserve(entry.target);
         }
     });
-}, { threshold: 0.12 });
+}, {threshold:0.12});
 
 document.querySelectorAll(".reveal").forEach(element => {
     observer.observe(element);
